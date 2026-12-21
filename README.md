@@ -249,7 +249,7 @@ To ensure 100% reliability in production without stripping XGBoost or SHAP:
    - Verify `<BACKEND_URL>/api/health` returns `{"status": "ok", "model_loaded": true, ...}`.
 
 2. **Deploy Next.js Frontend on Vercel:**
-   - Import the repository into Vercel (`vercel.json` sets `cd frontend && npm install`, `cd frontend && npm run build`, `outputDirectory: "frontend/.next"`).
+   - Import the repository into Vercel and set **Root Directory** to `frontend` ([vercel.json](vercel.json) configures Next.js headers cleanly for the `frontend` directory).
    - Add Environment Variable in **Vercel Project Settings -> Environment Variables**:
      - Option A (Direct CORS calls): `NEXT_PUBLIC_API_URL=https://your-fastapi-backend-url`
      - Option B (Same-origin Next.js proxy route): `BACKEND_API_URL=https://your-fastapi-backend-url` (leave `NEXT_PUBLIC_API_URL` unset so calls hit `/api/*` and `frontend/src/app/api/[...path]/route.ts` forwards requests to `BACKEND_API_URL` at runtime).
