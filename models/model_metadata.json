@@ -1,0 +1,65 @@
+{
+  "selected_model": "XGBoost (Class Weight)",
+  "strategy": "Class Weight",
+  "selected_threshold": 0.41,
+  "feature_columns": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "numeric_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "categorical_features": [
+    "Type"
+  ],
+  "transformed_feature_names": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Type_L",
+    "Type_M",
+    "Type_H"
+  ],
+  "valid_machine_types": [
+    "L",
+    "M",
+    "H"
+  ],
+  "split_summary": {
+    "train": {
+      "rows": 6000,
+      "failures": 203,
+      "percentage": 60
+    },
+    "validation": {
+      "rows": 2000,
+      "failures": 68,
+      "percentage": 20
+    },
+    "test": {
+      "rows": 2000,
+      "failures": 68,
+      "percentage": 20
+    },
+    "random_state": 42
+  },
+  "test_metrics_summary": {
+    "accuracy": 0.9785,
+    "precision": 0.6582,
+    "recall": 0.7647,
+    "f1_score": 0.7075,
+    "f2_score": 0.7407,
+    "roc_auc": 0.9777,
+    "pr_auc": 0.7632
+  }
+}

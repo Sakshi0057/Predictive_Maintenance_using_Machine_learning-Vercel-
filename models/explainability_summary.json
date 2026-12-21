@@ -1,0 +1,6625 @@
+{
+  "explainer_type": "TreeExplainer",
+  "sample_size": 400,
+  "base_value": 0.08099,
+  "global_importance": [
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "unit": "Nm",
+      "mean_abs_shap": 0.0298,
+      "importance_percentage": 24.81,
+      "mean_signed_shap": -0.01202,
+      "impact_summary": "High torque places heavy mechanical load on drive components and spindles, strongly driving Power Failure (PWF) and Overstrain Failure (OSF).",
+      "high_risk_direction": "Higher torque generally increases failure probability, especially when paired with high tool wear or high rotational speed."
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "unit": "K",
+      "mean_abs_shap": 0.02892,
+      "importance_percentage": 24.07,
+      "mean_signed_shap": -0.02017,
+      "impact_summary": "Elevated ambient air temperature narrows the cooling margin relative to the process temperature.",
+      "high_risk_direction": "When air temperature rises close to process temperature (difference below 8.6 K) at low rotational speed, Heat Dissipation Failure (HDF) risk spikes."
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "unit": "rpm",
+      "mean_abs_shap": 0.02695,
+      "importance_percentage": 22.44,
+      "mean_signed_shap": -0.01715,
+      "impact_summary": "Spindle speed governs both mechanical power output and airflow/cooling efficiency.",
+      "high_risk_direction": "Low rotational speed (<1380 rpm) reduces cooling and contributes to Heat Dissipation Failure, while extreme speed with high torque triggers Power Failure."
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "unit": "min",
+      "mean_abs_shap": 0.02039,
+      "importance_percentage": 16.97,
+      "mean_signed_shap": -0.00144,
+      "impact_summary": "Cumulative cutting tool degradation increases friction, vibration, and cutting forces.",
+      "high_risk_direction": "Tool wear above ~200 minutes directly triggers Tool Wear Failure (TWF) and amplifies Overstrain Failure (OSF) when torque is elevated."
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "unit": "K",
+      "mean_abs_shap": 0.01018,
+      "importance_percentage": 8.48,
+      "mean_signed_shap": -0.00276,
+      "impact_summary": "Measures heat inside the machining process zone relative to ambient air temperature.",
+      "high_risk_direction": "Affects thermal transfer; insufficient separation between process and air temperature signals inadequate heat dissipation."
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "unit": "L / M / H",
+      "mean_abs_shap": 0.00387,
+      "importance_percentage": 3.23,
+      "mean_signed_shap": -0.00111,
+      "impact_summary": "Represents machine product quality variant (Low 60%, Medium 30%, High 10% of fleet).",
+      "high_risk_direction": "Low-quality (L) machines tolerate lower torque \u00d7 tool wear strain thresholds (11,000 minNm) than Medium (12,000) or High (13,000) variants."
+    }
+  ],
+  "summary_points": [
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00301,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00086,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00464,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.01567,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00396,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00168,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0018,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00449,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00481,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00114,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00131,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00237,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00528,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00238,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00101,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00355,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0016,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00282,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00095,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00319,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00278,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.0076,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0027,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00076,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.0021,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00624,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.02292,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00271,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0013,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00023,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00197,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00767,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00075,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00189,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00092,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00061,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00354,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.01574,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00385,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00683,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00321,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00181,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00261,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00217,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.01245,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00361,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00482,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00122,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00052,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00521,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00361,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.02521,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00262,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.003,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00354,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00062,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00407,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.0033,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.03061,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00396,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.01167,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00255,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00072,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00379,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.0042,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.0024,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00394,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.009,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00236,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00563,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.005,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.04727,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.02212,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00114,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00428,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00549,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00408,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00121,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00099,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.02664,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00319,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.01293,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00017,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00126,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00202,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00209,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00145,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00803,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00314,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00163,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00703,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0009,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.03607,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00122,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00554,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00528,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00141,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00142,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00165,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0019,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00719,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.0046,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00146,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00245,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00403,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00264,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00394,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00042,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00265,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00207,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0003,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00197,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0012,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00035,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00342,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00427,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00413,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00055,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00297,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00049,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00071,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00349,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00179,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00029,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00503,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00094,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00145,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00654,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00141,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00169,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00125,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00441,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.02272,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00149,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00067,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00214,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00386,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00101,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00164,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00329,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.01754,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.01407,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00013,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00297,
+      "feature_value": "M",
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0012,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": -0.00269,
+      "feature_value": "H",
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00078,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.0008,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00081,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "shap_value": 0.00076,
+      "feature_value": "L",
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02826,
+      "feature_value": 299.9,
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02783,
+      "feature_value": 299.8,
+      "normalized_value": 0.488
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02102,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.0655,
+      "feature_value": 301.7,
+      "normalized_value": 0.709
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02714,
+      "feature_value": 298.5,
+      "normalized_value": 0.337
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0177,
+      "feature_value": 300.4,
+      "normalized_value": 0.558
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0307,
+      "feature_value": 301.3,
+      "normalized_value": 0.663
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.07414,
+      "feature_value": 300.3,
+      "normalized_value": 0.547
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00383,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02389,
+      "feature_value": 299.1,
+      "normalized_value": 0.407
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00929,
+      "feature_value": 301.6,
+      "normalized_value": 0.698
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04115,
+      "feature_value": 299.8,
+      "normalized_value": 0.488
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00125,
+      "feature_value": 302.4,
+      "normalized_value": 0.791
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02871,
+      "feature_value": 297.6,
+      "normalized_value": 0.233
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00494,
+      "feature_value": 302.1,
+      "normalized_value": 0.756
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02567,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03531,
+      "feature_value": 297.5,
+      "normalized_value": 0.221
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03029,
+      "feature_value": 297.7,
+      "normalized_value": 0.244
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02296,
+      "feature_value": 300.9,
+      "normalized_value": 0.616
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00657,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00438,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02754,
+      "feature_value": 300.7,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03666,
+      "feature_value": 300.2,
+      "normalized_value": 0.535
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00724,
+      "feature_value": 302.5,
+      "normalized_value": 0.802
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.01244,
+      "feature_value": 303.5,
+      "normalized_value": 0.919
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.11197,
+      "feature_value": 297.1,
+      "normalized_value": 0.174
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00447,
+      "feature_value": 298.5,
+      "normalized_value": 0.337
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03492,
+      "feature_value": 300.3,
+      "normalized_value": 0.547
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02909,
+      "feature_value": 298.2,
+      "normalized_value": 0.302
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02377,
+      "feature_value": 300.9,
+      "normalized_value": 0.616
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02968,
+      "feature_value": 301.1,
+      "normalized_value": 0.64
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.06029,
+      "feature_value": 299.9,
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02366,
+      "feature_value": 299.3,
+      "normalized_value": 0.43
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02081,
+      "feature_value": 300.7,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02552,
+      "feature_value": 299.3,
+      "normalized_value": 0.43
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01657,
+      "feature_value": 301.0,
+      "normalized_value": 0.628
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02442,
+      "feature_value": 300.5,
+      "normalized_value": 0.57
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00135,
+      "feature_value": 301.7,
+      "normalized_value": 0.709
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01969,
+      "feature_value": 300.9,
+      "normalized_value": 0.616
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04909,
+      "feature_value": 298.5,
+      "normalized_value": 0.337
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03092,
+      "feature_value": 297.2,
+      "normalized_value": 0.186
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02861,
+      "feature_value": 301.5,
+      "normalized_value": 0.686
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02727,
+      "feature_value": 300.3,
+      "normalized_value": 0.547
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04943,
+      "feature_value": 298.3,
+      "normalized_value": 0.314
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.07369,
+      "feature_value": 297.9,
+      "normalized_value": 0.267
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02236,
+      "feature_value": 300.7,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01808,
+      "feature_value": 300.9,
+      "normalized_value": 0.616
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02382,
+      "feature_value": 299.6,
+      "normalized_value": 0.465
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00933,
+      "feature_value": 302.7,
+      "normalized_value": 0.826
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04263,
+      "feature_value": 298.3,
+      "normalized_value": 0.314
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04362,
+      "feature_value": 300.3,
+      "normalized_value": 0.547
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04476,
+      "feature_value": 299.1,
+      "normalized_value": 0.407
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01601,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.01862,
+      "feature_value": 302.1,
+      "normalized_value": 0.756
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.02676,
+      "feature_value": 302.8,
+      "normalized_value": 0.837
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03014,
+      "feature_value": 297.7,
+      "normalized_value": 0.244
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03587,
+      "feature_value": 298.0,
+      "normalized_value": 0.279
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0069,
+      "feature_value": 301.8,
+      "normalized_value": 0.721
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.16166,
+      "feature_value": 302.5,
+      "normalized_value": 0.802
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02257,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04729,
+      "feature_value": 300.9,
+      "normalized_value": 0.616
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00338,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00116,
+      "feature_value": 302.2,
+      "normalized_value": 0.767
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02516,
+      "feature_value": 301.5,
+      "normalized_value": 0.686
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00409,
+      "feature_value": 302.0,
+      "normalized_value": 0.744
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02745,
+      "feature_value": 297.5,
+      "normalized_value": 0.221
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02542,
+      "feature_value": 300.7,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.09141,
+      "feature_value": 300.4,
+      "normalized_value": 0.558
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.05593,
+      "feature_value": 298.2,
+      "normalized_value": 0.302
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03132,
+      "feature_value": 298.5,
+      "normalized_value": 0.337
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03861,
+      "feature_value": 298.3,
+      "normalized_value": 0.314
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.13265,
+      "feature_value": 301.6,
+      "normalized_value": 0.698
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01988,
+      "feature_value": 300.5,
+      "normalized_value": 0.57
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00235,
+      "feature_value": 301.9,
+      "normalized_value": 0.733
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0272,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.05593,
+      "feature_value": 297.8,
+      "normalized_value": 0.256
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01749,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0219,
+      "feature_value": 299.6,
+      "normalized_value": 0.465
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02258,
+      "feature_value": 298.4,
+      "normalized_value": 0.326
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.34565,
+      "feature_value": 302.2,
+      "normalized_value": 0.767
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00537,
+      "feature_value": 303.0,
+      "normalized_value": 0.86
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0233,
+      "feature_value": 301.6,
+      "normalized_value": 0.698
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.01004,
+      "feature_value": 303.8,
+      "normalized_value": 0.953
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00759,
+      "feature_value": 302.6,
+      "normalized_value": 0.814
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01854,
+      "feature_value": 301.5,
+      "normalized_value": 0.686
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02849,
+      "feature_value": 301.5,
+      "normalized_value": 0.686
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01689,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.0201,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03147,
+      "feature_value": 297.2,
+      "normalized_value": 0.186
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02763,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04345,
+      "feature_value": 299.8,
+      "normalized_value": 0.488
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02985,
+      "feature_value": 297.6,
+      "normalized_value": 0.233
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0721,
+      "feature_value": 297.4,
+      "normalized_value": 0.209
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02851,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0312,
+      "feature_value": 299.6,
+      "normalized_value": 0.465
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03896,
+      "feature_value": 298.7,
+      "normalized_value": 0.36
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03685,
+      "feature_value": 297.4,
+      "normalized_value": 0.209
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.01088,
+      "feature_value": 303.8,
+      "normalized_value": 0.953
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03389,
+      "feature_value": 298.0,
+      "normalized_value": 0.279
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02349,
+      "feature_value": 300.7,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.05924,
+      "feature_value": 297.8,
+      "normalized_value": 0.256
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00163,
+      "feature_value": 302.5,
+      "normalized_value": 0.802
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00659,
+      "feature_value": 301.9,
+      "normalized_value": 0.733
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0287,
+      "feature_value": 301.5,
+      "normalized_value": 0.686
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02131,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03931,
+      "feature_value": 300.0,
+      "normalized_value": 0.512
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02045,
+      "feature_value": 301.0,
+      "normalized_value": 0.628
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00812,
+      "feature_value": 303.0,
+      "normalized_value": 0.86
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.05317,
+      "feature_value": 296.6,
+      "normalized_value": 0.116
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02997,
+      "feature_value": 297.3,
+      "normalized_value": 0.198
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02716,
+      "feature_value": 297.7,
+      "normalized_value": 0.244
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.0073,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02874,
+      "feature_value": 300.1,
+      "normalized_value": 0.523
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00869,
+      "feature_value": 304.2,
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.04373,
+      "feature_value": 298.0,
+      "normalized_value": 0.279
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02824,
+      "feature_value": 299.5,
+      "normalized_value": 0.453
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0329,
+      "feature_value": 297.4,
+      "normalized_value": 0.209
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00294,
+      "feature_value": 302.2,
+      "normalized_value": 0.767
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03037,
+      "feature_value": 297.7,
+      "normalized_value": 0.244
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00727,
+      "feature_value": 303.5,
+      "normalized_value": 0.919
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02778,
+      "feature_value": 297.6,
+      "normalized_value": 0.233
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01679,
+      "feature_value": 300.5,
+      "normalized_value": 0.57
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0244,
+      "feature_value": 298.3,
+      "normalized_value": 0.314
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00587,
+      "feature_value": 303.0,
+      "normalized_value": 0.86
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02922,
+      "feature_value": 298.7,
+      "normalized_value": 0.36
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0232,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03591,
+      "feature_value": 296.5,
+      "normalized_value": 0.105
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0336,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02386,
+      "feature_value": 299.8,
+      "normalized_value": 0.488
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00817,
+      "feature_value": 301.7,
+      "normalized_value": 0.709
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02674,
+      "feature_value": 295.6,
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0259,
+      "feature_value": 299.4,
+      "normalized_value": 0.442
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01186,
+      "feature_value": 300.7,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00813,
+      "feature_value": 302.3,
+      "normalized_value": 0.779
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02052,
+      "feature_value": 298.5,
+      "normalized_value": 0.337
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03718,
+      "feature_value": 299.9,
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02582,
+      "feature_value": 300.6,
+      "normalized_value": 0.581
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02381,
+      "feature_value": 298.4,
+      "normalized_value": 0.326
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00036,
+      "feature_value": 302.4,
+      "normalized_value": 0.791
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.06024,
+      "feature_value": 298.8,
+      "normalized_value": 0.372
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.00204,
+      "feature_value": 299.3,
+      "normalized_value": 0.43
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.01508,
+      "feature_value": 300.3,
+      "normalized_value": 0.547
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02402,
+      "feature_value": 301.1,
+      "normalized_value": 0.64
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00191,
+      "feature_value": 302.5,
+      "normalized_value": 0.802
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.03186,
+      "feature_value": 297.5,
+      "normalized_value": 0.221
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.0239,
+      "feature_value": 298.9,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": 0.00954,
+      "feature_value": 303.8,
+      "normalized_value": 0.953
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02834,
+      "feature_value": 295.9,
+      "normalized_value": 0.035
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02778,
+      "feature_value": 297.4,
+      "normalized_value": 0.209
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "shap_value": -0.02693,
+      "feature_value": 300.8,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00018,
+      "feature_value": 309.2,
+      "normalized_value": 0.421
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.0005,
+      "feature_value": 309.5,
+      "normalized_value": 0.461
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00116,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.05437,
+      "feature_value": 310.1,
+      "normalized_value": 0.539
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00118,
+      "feature_value": 309.3,
+      "normalized_value": 0.434
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01162,
+      "feature_value": 311.5,
+      "normalized_value": 0.724
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00251,
+      "feature_value": 310.5,
+      "normalized_value": 0.592
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.01655,
+      "feature_value": 310.4,
+      "normalized_value": 0.579
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02667,
+      "feature_value": 311.7,
+      "normalized_value": 0.75
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00261,
+      "feature_value": 308.5,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.0072,
+      "feature_value": 310.0,
+      "normalized_value": 0.526
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00161,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01973,
+      "feature_value": 311.9,
+      "normalized_value": 0.776
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00301,
+      "feature_value": 308.6,
+      "normalized_value": 0.342
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00135,
+      "feature_value": 310.8,
+      "normalized_value": 0.632
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00169,
+      "feature_value": 310.0,
+      "normalized_value": 0.526
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.0051,
+      "feature_value": 308.3,
+      "normalized_value": 0.303
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00283,
+      "feature_value": 308.9,
+      "normalized_value": 0.382
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00105,
+      "feature_value": 310.7,
+      "normalized_value": 0.618
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02987,
+      "feature_value": 311.7,
+      "normalized_value": 0.75
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01939,
+      "feature_value": 311.6,
+      "normalized_value": 0.737
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.07139,
+      "feature_value": 312.4,
+      "normalized_value": 0.842
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01523,
+      "feature_value": 311.7,
+      "normalized_value": 0.75
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00544,
+      "feature_value": 310.2,
+      "normalized_value": 0.553
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.041,
+      "feature_value": 312.7,
+      "normalized_value": 0.882
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.0639,
+      "feature_value": 308.0,
+      "normalized_value": 0.263
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.07755,
+      "feature_value": 308.2,
+      "normalized_value": 0.289
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00348,
+      "feature_value": 309.6,
+      "normalized_value": 0.474
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00088,
+      "feature_value": 307.7,
+      "normalized_value": 0.224
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00311,
+      "feature_value": 310.4,
+      "normalized_value": 0.579
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00382,
+      "feature_value": 309.8,
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00326,
+      "feature_value": 310.5,
+      "normalized_value": 0.592
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00221,
+      "feature_value": 308.3,
+      "normalized_value": 0.303
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00957,
+      "feature_value": 311.0,
+      "normalized_value": 0.658
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00329,
+      "feature_value": 308.6,
+      "normalized_value": 0.342
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01857,
+      "feature_value": 312.2,
+      "normalized_value": 0.816
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00508,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.01509,
+      "feature_value": 310.0,
+      "normalized_value": 0.526
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00601,
+      "feature_value": 311.9,
+      "normalized_value": 0.776
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.0057,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00028,
+      "feature_value": 308.5,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00081,
+      "feature_value": 310.6,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00447,
+      "feature_value": 309.2,
+      "normalized_value": 0.421
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00707,
+      "feature_value": 308.9,
+      "normalized_value": 0.382
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.06101,
+      "feature_value": 308.1,
+      "normalized_value": 0.276
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00141,
+      "feature_value": 310.6,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00912,
+      "feature_value": 311.0,
+      "normalized_value": 0.658
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00034,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00307,
+      "feature_value": 310.7,
+      "normalized_value": 0.618
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.01049,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01555,
+      "feature_value": 311.5,
+      "normalized_value": 0.724
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00834,
+      "feature_value": 310.1,
+      "normalized_value": 0.539
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00907,
+      "feature_value": 311.2,
+      "normalized_value": 0.684
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.01174,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00274,
+      "feature_value": 310.8,
+      "normalized_value": 0.632
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00356,
+      "feature_value": 308.9,
+      "normalized_value": 0.382
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00222,
+      "feature_value": 307.4,
+      "normalized_value": 0.184
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01852,
+      "feature_value": 311.1,
+      "normalized_value": 0.671
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.09445,
+      "feature_value": 311.9,
+      "normalized_value": 0.776
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00099,
+      "feature_value": 310.7,
+      "normalized_value": 0.618
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00027,
+      "feature_value": 310.7,
+      "normalized_value": 0.618
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01149,
+      "feature_value": 311.8,
+      "normalized_value": 0.763
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01481,
+      "feature_value": 311.2,
+      "normalized_value": 0.684
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00229,
+      "feature_value": 310.6,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00241,
+      "feature_value": 310.6,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00255,
+      "feature_value": 308.5,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.002,
+      "feature_value": 309.5,
+      "normalized_value": 0.461
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.02511,
+      "feature_value": 309.8,
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00868,
+      "feature_value": 309.0,
+      "normalized_value": 0.395
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00347,
+      "feature_value": 308.0,
+      "normalized_value": 0.263
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00312,
+      "feature_value": 309.5,
+      "normalized_value": 0.461
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.13732,
+      "feature_value": 310.4,
+      "normalized_value": 0.579
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.02,
+      "feature_value": 310.0,
+      "normalized_value": 0.526
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00157,
+      "feature_value": 309.7,
+      "normalized_value": 0.487
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00349,
+      "feature_value": 310.1,
+      "normalized_value": 0.539
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.0009,
+      "feature_value": 307.3,
+      "normalized_value": 0.171
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01032,
+      "feature_value": 311.2,
+      "normalized_value": 0.684
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00833,
+      "feature_value": 311.0,
+      "normalized_value": 0.658
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 3e-05,
+      "feature_value": 308.2,
+      "normalized_value": 0.289
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.08853,
+      "feature_value": 310.8,
+      "normalized_value": 0.632
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02936,
+      "feature_value": 312.5,
+      "normalized_value": 0.855
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00541,
+      "feature_value": 310.6,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.06275,
+      "feature_value": 312.5,
+      "normalized_value": 0.855
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01989,
+      "feature_value": 311.6,
+      "normalized_value": 0.737
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01086,
+      "feature_value": 311.1,
+      "normalized_value": 0.671
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00212,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01061,
+      "feature_value": 311.4,
+      "normalized_value": 0.711
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.03541,
+      "feature_value": 311.6,
+      "normalized_value": 0.737
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00162,
+      "feature_value": 308.5,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00409,
+      "feature_value": 310.1,
+      "normalized_value": 0.539
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00962,
+      "feature_value": 309.1,
+      "normalized_value": 0.408
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00036,
+      "feature_value": 308.3,
+      "normalized_value": 0.303
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00588,
+      "feature_value": 308.8,
+      "normalized_value": 0.368
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00223,
+      "feature_value": 310.2,
+      "normalized_value": 0.553
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00284,
+      "feature_value": 310.8,
+      "normalized_value": 0.632
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.02121,
+      "feature_value": 310.1,
+      "normalized_value": 0.539
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.0023,
+      "feature_value": 308.5,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.03418,
+      "feature_value": 313.0,
+      "normalized_value": 0.921
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00764,
+      "feature_value": 307.7,
+      "normalized_value": 0.224
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00066,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00348,
+      "feature_value": 307.8,
+      "normalized_value": 0.237
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.0148,
+      "feature_value": 311.0,
+      "normalized_value": 0.658
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00138,
+      "feature_value": 310.6,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00062,
+      "feature_value": 310.5,
+      "normalized_value": 0.592
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00082,
+      "feature_value": 310.8,
+      "normalized_value": 0.632
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00248,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00849,
+      "feature_value": 311.2,
+      "normalized_value": 0.684
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.0342,
+      "feature_value": 312.6,
+      "normalized_value": 0.868
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00491,
+      "feature_value": 307.4,
+      "normalized_value": 0.184
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00022,
+      "feature_value": 308.1,
+      "normalized_value": 0.276
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00365,
+      "feature_value": 308.7,
+      "normalized_value": 0.355
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02113,
+      "feature_value": 311.5,
+      "normalized_value": 0.724
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00108,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02954,
+      "feature_value": 313.6,
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00154,
+      "feature_value": 308.7,
+      "normalized_value": 0.355
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00121,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00288,
+      "feature_value": 309.1,
+      "normalized_value": 0.408
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01886,
+      "feature_value": 311.6,
+      "normalized_value": 0.737
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00166,
+      "feature_value": 307.2,
+      "normalized_value": 0.158
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02868,
+      "feature_value": 312.3,
+      "normalized_value": 0.829
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00444,
+      "feature_value": 309.0,
+      "normalized_value": 0.395
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01001,
+      "feature_value": 311.3,
+      "normalized_value": 0.697
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00076,
+      "feature_value": 308.0,
+      "normalized_value": 0.263
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02759,
+      "feature_value": 312.8,
+      "normalized_value": 0.895
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00124,
+      "feature_value": 309.6,
+      "normalized_value": 0.474
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00159,
+      "feature_value": 308.3,
+      "normalized_value": 0.303
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00171,
+      "feature_value": 307.6,
+      "normalized_value": 0.211
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00615,
+      "feature_value": 310.1,
+      "normalized_value": 0.539
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00989,
+      "feature_value": 311.1,
+      "normalized_value": 0.671
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01088,
+      "feature_value": 311.0,
+      "normalized_value": 0.658
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00559,
+      "feature_value": 306.0,
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00052,
+      "feature_value": 310.9,
+      "normalized_value": 0.645
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.05314,
+      "feature_value": 311.8,
+      "normalized_value": 0.763
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00127,
+      "feature_value": 310.8,
+      "normalized_value": 0.632
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00109,
+      "feature_value": 308.2,
+      "normalized_value": 0.289
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.0031,
+      "feature_value": 309.2,
+      "normalized_value": 0.421
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00458,
+      "feature_value": 310.5,
+      "normalized_value": 0.592
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00183,
+      "feature_value": 308.9,
+      "normalized_value": 0.382
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.01739,
+      "feature_value": 311.1,
+      "normalized_value": 0.671
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00162,
+      "feature_value": 309.8,
+      "normalized_value": 0.5
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00745,
+      "feature_value": 309.2,
+      "normalized_value": 0.421
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.04796,
+      "feature_value": 309.9,
+      "normalized_value": 0.513
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00347,
+      "feature_value": 310.4,
+      "normalized_value": 0.579
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.02135,
+      "feature_value": 312.0,
+      "normalized_value": 0.789
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00409,
+      "feature_value": 308.5,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00275,
+      "feature_value": 308.8,
+      "normalized_value": 0.368
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.03366,
+      "feature_value": 312.9,
+      "normalized_value": 0.908
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00347,
+      "feature_value": 306.4,
+      "normalized_value": 0.053
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": -0.00396,
+      "feature_value": 308.6,
+      "normalized_value": 0.342
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "shap_value": 0.00372,
+      "feature_value": 309.4,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01985,
+      "feature_value": 1539.0,
+      "normalized_value": 0.235
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02346,
+      "feature_value": 1545.0,
+      "normalized_value": 0.239
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01576,
+      "feature_value": 1425.0,
+      "normalized_value": 0.16
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.30037,
+      "feature_value": 2695.0,
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02065,
+      "feature_value": 1551.0,
+      "normalized_value": 0.243
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01957,
+      "feature_value": 1750.0,
+      "normalized_value": 0.375
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03646,
+      "feature_value": 1503.0,
+      "normalized_value": 0.212
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.01877,
+      "feature_value": 1336.0,
+      "normalized_value": 0.101
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0235,
+      "feature_value": 1449.0,
+      "normalized_value": 0.176
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01486,
+      "feature_value": 1415.0,
+      "normalized_value": 0.153
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.04272,
+      "feature_value": 1566.0,
+      "normalized_value": 0.253
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01478,
+      "feature_value": 1436.0,
+      "normalized_value": 0.167
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02949,
+      "feature_value": 1422.0,
+      "normalized_value": 0.158
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01885,
+      "feature_value": 1585.0,
+      "normalized_value": 0.266
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.04164,
+      "feature_value": 1622.0,
+      "normalized_value": 0.29
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02272,
+      "feature_value": 1487.0,
+      "normalized_value": 0.201
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00078,
+      "feature_value": 1437.0,
+      "normalized_value": 0.168
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01855,
+      "feature_value": 1479.0,
+      "normalized_value": 0.196
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02679,
+      "feature_value": 1658.0,
+      "normalized_value": 0.314
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03239,
+      "feature_value": 1540.0,
+      "normalized_value": 0.236
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02867,
+      "feature_value": 1608.0,
+      "normalized_value": 0.281
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.01137,
+      "feature_value": 1371.0,
+      "normalized_value": 0.124
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01001,
+      "feature_value": 1448.0,
+      "normalized_value": 0.175
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.04964,
+      "feature_value": 1547.0,
+      "normalized_value": 0.241
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02503,
+      "feature_value": 1402.0,
+      "normalized_value": 0.145
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01122,
+      "feature_value": 1559.0,
+      "normalized_value": 0.249
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0926,
+      "feature_value": 1301.0,
+      "normalized_value": 0.078
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01447,
+      "feature_value": 1435.0,
+      "normalized_value": 0.167
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02397,
+      "feature_value": 1459.0,
+      "normalized_value": 0.183
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0272,
+      "feature_value": 1788.0,
+      "normalized_value": 0.4
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02844,
+      "feature_value": 1493.0,
+      "normalized_value": 0.205
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.00578,
+      "feature_value": 1335.0,
+      "normalized_value": 0.101
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02441,
+      "feature_value": 1651.0,
+      "normalized_value": 0.31
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01714,
+      "feature_value": 1436.0,
+      "normalized_value": 0.167
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02217,
+      "feature_value": 1520.0,
+      "normalized_value": 0.223
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01914,
+      "feature_value": 1602.0,
+      "normalized_value": 0.277
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0107,
+      "feature_value": 2179.0,
+      "normalized_value": 0.659
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03209,
+      "feature_value": 1391.0,
+      "normalized_value": 0.138
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01885,
+      "feature_value": 1513.0,
+      "normalized_value": 0.218
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.00746,
+      "feature_value": 1365.0,
+      "normalized_value": 0.12
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02088,
+      "feature_value": 1482.0,
+      "normalized_value": 0.198
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03284,
+      "feature_value": 1490.0,
+      "normalized_value": 0.203
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03035,
+      "feature_value": 1650.0,
+      "normalized_value": 0.309
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00157,
+      "feature_value": 1270.0,
+      "normalized_value": 0.058
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.04698,
+      "feature_value": 1585.0,
+      "normalized_value": 0.266
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0232,
+      "feature_value": 1484.0,
+      "normalized_value": 0.199
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01844,
+      "feature_value": 1853.0,
+      "normalized_value": 0.443
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02133,
+      "feature_value": 1853.0,
+      "normalized_value": 0.443
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.04304,
+      "feature_value": 1977.0,
+      "normalized_value": 0.525
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02687,
+      "feature_value": 1595.0,
+      "normalized_value": 0.272
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.01032,
+      "feature_value": 1378.0,
+      "normalized_value": 0.129
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03457,
+      "feature_value": 1570.0,
+      "normalized_value": 0.256
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02103,
+      "feature_value": 1592.0,
+      "normalized_value": 0.271
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.05669,
+      "feature_value": 1666.0,
+      "normalized_value": 0.319
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.05128,
+      "feature_value": 1402.0,
+      "normalized_value": 0.145
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01768,
+      "feature_value": 1662.0,
+      "normalized_value": 0.317
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02145,
+      "feature_value": 1463.0,
+      "normalized_value": 0.185
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02549,
+      "feature_value": 1597.0,
+      "normalized_value": 0.274
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.11582,
+      "feature_value": 1340.0,
+      "normalized_value": 0.104
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02022,
+      "feature_value": 1572.0,
+      "normalized_value": 0.257
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00695,
+      "feature_value": 1403.0,
+      "normalized_value": 0.146
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.04051,
+      "feature_value": 1487.0,
+      "normalized_value": 0.201
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03398,
+      "feature_value": 1649.0,
+      "normalized_value": 0.308
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02058,
+      "feature_value": 1512.0,
+      "normalized_value": 0.218
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03308,
+      "feature_value": 1563.0,
+      "normalized_value": 0.251
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01971,
+      "feature_value": 1496.0,
+      "normalized_value": 0.207
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02634,
+      "feature_value": 1470.0,
+      "normalized_value": 0.19
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01877,
+      "feature_value": 1314.0,
+      "normalized_value": 0.087
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 3e-05,
+      "feature_value": 1353.0,
+      "normalized_value": 0.112
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02327,
+      "feature_value": 1461.0,
+      "normalized_value": 0.184
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01457,
+      "feature_value": 1427.0,
+      "normalized_value": 0.161
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.28482,
+      "feature_value": 1369.0,
+      "normalized_value": 0.123
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.02402,
+      "feature_value": 1451.0,
+      "normalized_value": 0.177
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03405,
+      "feature_value": 1424.0,
+      "normalized_value": 0.159
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02639,
+      "feature_value": 1484.0,
+      "normalized_value": 0.199
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.00042,
+      "feature_value": 1315.0,
+      "normalized_value": 0.087
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01484,
+      "feature_value": 1434.0,
+      "normalized_value": 0.166
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.018,
+      "feature_value": 1552.0,
+      "normalized_value": 0.244
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02509,
+      "feature_value": 1604.0,
+      "normalized_value": 0.278
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.38754,
+      "feature_value": 1340.0,
+      "normalized_value": 0.104
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02497,
+      "feature_value": 1698.0,
+      "normalized_value": 0.341
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03373,
+      "feature_value": 1599.0,
+      "normalized_value": 0.275
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00201,
+      "feature_value": 2344.0,
+      "normalized_value": 0.768
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02229,
+      "feature_value": 1453.0,
+      "normalized_value": 0.179
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02081,
+      "feature_value": 1660.0,
+      "normalized_value": 0.315
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02883,
+      "feature_value": 1469.0,
+      "normalized_value": 0.189
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02131,
+      "feature_value": 1732.0,
+      "normalized_value": 0.363
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01583,
+      "feature_value": 1441.0,
+      "normalized_value": 0.171
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01983,
+      "feature_value": 1604.0,
+      "normalized_value": 0.278
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02769,
+      "feature_value": 1523.0,
+      "normalized_value": 0.225
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03506,
+      "feature_value": 1485.0,
+      "normalized_value": 0.2
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01836,
+      "feature_value": 1502.0,
+      "normalized_value": 0.211
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.02481,
+      "feature_value": 1359.0,
+      "normalized_value": 0.116
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02475,
+      "feature_value": 1562.0,
+      "normalized_value": 0.251
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01382,
+      "feature_value": 1427.0,
+      "normalized_value": 0.161
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0094,
+      "feature_value": 1401.0,
+      "normalized_value": 0.144
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01532,
+      "feature_value": 1418.0,
+      "normalized_value": 0.155
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02536,
+      "feature_value": 1514.0,
+      "normalized_value": 0.219
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03069,
+      "feature_value": 1643.0,
+      "normalized_value": 0.304
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02451,
+      "feature_value": 1521.0,
+      "normalized_value": 0.224
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.00035,
+      "feature_value": 1310.0,
+      "normalized_value": 0.084
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02757,
+      "feature_value": 1563.0,
+      "normalized_value": 0.251
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03903,
+      "feature_value": 1467.0,
+      "normalized_value": 0.188
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03585,
+      "feature_value": 1466.0,
+      "normalized_value": 0.187
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0216,
+      "feature_value": 1520.0,
+      "normalized_value": 0.223
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01056,
+      "feature_value": 1395.0,
+      "normalized_value": 0.14
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01932,
+      "feature_value": 1521.0,
+      "normalized_value": 0.224
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01684,
+      "feature_value": 1451.0,
+      "normalized_value": 0.177
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.00491,
+      "feature_value": 1368.0,
+      "normalized_value": 0.122
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01758,
+      "feature_value": 1554.0,
+      "normalized_value": 0.245
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02196,
+      "feature_value": 1829.0,
+      "normalized_value": 0.427
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0294,
+      "feature_value": 1448.0,
+      "normalized_value": 0.175
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02257,
+      "feature_value": 1568.0,
+      "normalized_value": 0.255
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02597,
+      "feature_value": 1469.0,
+      "normalized_value": 0.189
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03593,
+      "feature_value": 1626.0,
+      "normalized_value": 0.293
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01908,
+      "feature_value": 1577.0,
+      "normalized_value": 0.261
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01981,
+      "feature_value": 1582.0,
+      "normalized_value": 0.264
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02903,
+      "feature_value": 1872.0,
+      "normalized_value": 0.456
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01333,
+      "feature_value": 1429.0,
+      "normalized_value": 0.163
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02712,
+      "feature_value": 1624.0,
+      "normalized_value": 0.292
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02079,
+      "feature_value": 1528.0,
+      "normalized_value": 0.228
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01918,
+      "feature_value": 1507.0,
+      "normalized_value": 0.214
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02582,
+      "feature_value": 1637.0,
+      "normalized_value": 0.3
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02778,
+      "feature_value": 1648.0,
+      "normalized_value": 0.308
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02188,
+      "feature_value": 1686.0,
+      "normalized_value": 0.333
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02321,
+      "feature_value": 1576.0,
+      "normalized_value": 0.26
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01814,
+      "feature_value": 1431.0,
+      "normalized_value": 0.164
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00146,
+      "feature_value": 1442.0,
+      "normalized_value": 0.171
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01841,
+      "feature_value": 1588.0,
+      "normalized_value": 0.268
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02946,
+      "feature_value": 1548.0,
+      "normalized_value": 0.241
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02389,
+      "feature_value": 1949.0,
+      "normalized_value": 0.507
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02261,
+      "feature_value": 1473.0,
+      "normalized_value": 0.192
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00416,
+      "feature_value": 1407.0,
+      "normalized_value": 0.148
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03706,
+      "feature_value": 1421.0,
+      "normalized_value": 0.157
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02561,
+      "feature_value": 1654.0,
+      "normalized_value": 0.312
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01911,
+      "feature_value": 1560.0,
+      "normalized_value": 0.249
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.00943,
+      "feature_value": 2156.0,
+      "normalized_value": 0.644
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02447,
+      "feature_value": 1628.0,
+      "normalized_value": 0.294
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02484,
+      "feature_value": 1446.0,
+      "normalized_value": 0.174
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.00964,
+      "feature_value": 1334.0,
+      "normalized_value": 0.1
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": 0.05992,
+      "feature_value": 2280.0,
+      "normalized_value": 0.726
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03859,
+      "feature_value": 1611.0,
+      "normalized_value": 0.283
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02939,
+      "feature_value": 1874.0,
+      "normalized_value": 0.457
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03581,
+      "feature_value": 1487.0,
+      "normalized_value": 0.201
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.01096,
+      "feature_value": 1446.0,
+      "normalized_value": 0.174
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.0236,
+      "feature_value": 1621.0,
+      "normalized_value": 0.29
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.03175,
+      "feature_value": 1589.0,
+      "normalized_value": 0.269
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02518,
+      "feature_value": 1575.0,
+      "normalized_value": 0.259
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02058,
+      "feature_value": 1488.0,
+      "normalized_value": 0.202
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "shap_value": -0.02276,
+      "feature_value": 1946.0,
+      "normalized_value": 0.505
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02154,
+      "feature_value": 43.2,
+      "normalized_value": 0.57
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01796,
+      "feature_value": 32.2,
+      "normalized_value": 0.365
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02669,
+      "feature_value": 44.0,
+      "normalized_value": 0.585
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.49818,
+      "feature_value": 12.6,
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01916,
+      "feature_value": 34.7,
+      "normalized_value": 0.412
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01965,
+      "feature_value": 27.3,
+      "normalized_value": 0.274
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01159,
+      "feature_value": 48.6,
+      "normalized_value": 0.67
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.00839,
+      "feature_value": 54.4,
+      "normalized_value": 0.778
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01939,
+      "feature_value": 44.5,
+      "normalized_value": 0.594
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02972,
+      "feature_value": 43.4,
+      "normalized_value": 0.574
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0249,
+      "feature_value": 30.3,
+      "normalized_value": 0.33
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01315,
+      "feature_value": 51.6,
+      "normalized_value": 0.726
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01425,
+      "feature_value": 46.4,
+      "normalized_value": 0.629
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02062,
+      "feature_value": 42.0,
+      "normalized_value": 0.547
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02963,
+      "feature_value": 36.8,
+      "normalized_value": 0.451
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02078,
+      "feature_value": 36.6,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02969,
+      "feature_value": 42.3,
+      "normalized_value": 0.553
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01701,
+      "feature_value": 40.9,
+      "normalized_value": 0.527
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02185,
+      "feature_value": 28.5,
+      "normalized_value": 0.296
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0116,
+      "feature_value": 28.9,
+      "normalized_value": 0.304
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02307,
+      "feature_value": 39.9,
+      "normalized_value": 0.508
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.08661,
+      "feature_value": 61.7,
+      "normalized_value": 0.914
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.00702,
+      "feature_value": 54.2,
+      "normalized_value": 0.775
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03264,
+      "feature_value": 36.9,
+      "normalized_value": 0.453
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0102,
+      "feature_value": 47.0,
+      "normalized_value": 0.641
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.10615,
+      "feature_value": 38.8,
+      "normalized_value": 0.488
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.95199,
+      "feature_value": 66.3,
+      "normalized_value": 1.0
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01642,
+      "feature_value": 45.4,
+      "normalized_value": 0.611
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01801,
+      "feature_value": 44.5,
+      "normalized_value": 0.594
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02463,
+      "feature_value": 27.8,
+      "normalized_value": 0.283
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02044,
+      "feature_value": 38.9,
+      "normalized_value": 0.49
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01057,
+      "feature_value": 52.9,
+      "normalized_value": 0.75
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02022,
+      "feature_value": 28.0,
+      "normalized_value": 0.287
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01934,
+      "feature_value": 44.9,
+      "normalized_value": 0.601
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0216,
+      "feature_value": 33.7,
+      "normalized_value": 0.393
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01824,
+      "feature_value": 35.9,
+      "normalized_value": 0.434
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01005,
+      "feature_value": 16.3,
+      "normalized_value": 0.069
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01712,
+      "feature_value": 50.6,
+      "normalized_value": 0.708
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02165,
+      "feature_value": 38.0,
+      "normalized_value": 0.473
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01354,
+      "feature_value": 48.7,
+      "normalized_value": 0.672
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02279,
+      "feature_value": 39.3,
+      "normalized_value": 0.497
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.00993,
+      "feature_value": 48.1,
+      "normalized_value": 0.661
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02676,
+      "feature_value": 35.2,
+      "normalized_value": 0.421
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.00703,
+      "feature_value": 52.7,
+      "normalized_value": 0.747
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.06148,
+      "feature_value": 33.5,
+      "normalized_value": 0.389
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02172,
+      "feature_value": 38.0,
+      "normalized_value": 0.473
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02056,
+      "feature_value": 23.6,
+      "normalized_value": 0.205
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02296,
+      "feature_value": 26.3,
+      "normalized_value": 0.255
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03305,
+      "feature_value": 20.0,
+      "normalized_value": 0.138
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.00546,
+      "feature_value": 29.0,
+      "normalized_value": 0.305
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01255,
+      "feature_value": 47.5,
+      "normalized_value": 0.65
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0387,
+      "feature_value": 30.9,
+      "normalized_value": 0.341
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02084,
+      "feature_value": 32.9,
+      "normalized_value": 0.378
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.04135,
+      "feature_value": 30.7,
+      "normalized_value": 0.337
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01281,
+      "feature_value": 50.5,
+      "normalized_value": 0.706
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01707,
+      "feature_value": 28.1,
+      "normalized_value": 0.289
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01536,
+      "feature_value": 46.5,
+      "normalized_value": 0.631
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02113,
+      "feature_value": 29.8,
+      "normalized_value": 0.32
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.20551,
+      "feature_value": 59.4,
+      "normalized_value": 0.872
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02518,
+      "feature_value": 36.2,
+      "normalized_value": 0.439
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.05133,
+      "feature_value": 40.6,
+      "normalized_value": 0.521
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.05463,
+      "feature_value": 43.2,
+      "normalized_value": 0.57
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0248,
+      "feature_value": 33.2,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01797,
+      "feature_value": 39.0,
+      "normalized_value": 0.492
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02815,
+      "feature_value": 41.0,
+      "normalized_value": 0.529
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02017,
+      "feature_value": 42.2,
+      "normalized_value": 0.551
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01183,
+      "feature_value": 48.7,
+      "normalized_value": 0.672
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.18368,
+      "feature_value": 63.1,
+      "normalized_value": 0.94
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.00089,
+      "feature_value": 57.8,
+      "normalized_value": 0.842
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01224,
+      "feature_value": 51.9,
+      "normalized_value": 0.732
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0102,
+      "feature_value": 54.3,
+      "normalized_value": 0.777
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.03276,
+      "feature_value": 45.4,
+      "normalized_value": 0.611
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.09439,
+      "feature_value": 48.6,
+      "normalized_value": 0.67
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03554,
+      "feature_value": 42.8,
+      "normalized_value": 0.562
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01876,
+      "feature_value": 40.4,
+      "normalized_value": 0.518
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0106,
+      "feature_value": 54.0,
+      "normalized_value": 0.771
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02458,
+      "feature_value": 39.1,
+      "normalized_value": 0.493
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02045,
+      "feature_value": 33.2,
+      "normalized_value": 0.384
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02045,
+      "feature_value": 34.9,
+      "normalized_value": 0.415
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.08437,
+      "feature_value": 47.8,
+      "normalized_value": 0.655
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01867,
+      "feature_value": 30.0,
+      "normalized_value": 0.324
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03903,
+      "feature_value": 36.1,
+      "normalized_value": 0.438
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.00455,
+      "feature_value": 15.2,
+      "normalized_value": 0.048
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03411,
+      "feature_value": 37.0,
+      "normalized_value": 0.454
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02012,
+      "feature_value": 33.8,
+      "normalized_value": 0.395
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01598,
+      "feature_value": 44.7,
+      "normalized_value": 0.598
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01983,
+      "feature_value": 26.9,
+      "normalized_value": 0.266
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.00264,
+      "feature_value": 53.9,
+      "normalized_value": 0.769
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01793,
+      "feature_value": 40.7,
+      "normalized_value": 0.523
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01993,
+      "feature_value": 39.1,
+      "normalized_value": 0.493
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.04242,
+      "feature_value": 39.9,
+      "normalized_value": 0.508
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02268,
+      "feature_value": 43.2,
+      "normalized_value": 0.57
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03685,
+      "feature_value": 48.7,
+      "normalized_value": 0.672
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02851,
+      "feature_value": 42.5,
+      "normalized_value": 0.557
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01478,
+      "feature_value": 50.4,
+      "normalized_value": 0.704
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01053,
+      "feature_value": 45.3,
+      "normalized_value": 0.609
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0121,
+      "feature_value": 51.2,
+      "normalized_value": 0.719
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01766,
+      "feature_value": 45.0,
+      "normalized_value": 0.603
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02448,
+      "feature_value": 32.3,
+      "normalized_value": 0.367
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02238,
+      "feature_value": 39.4,
+      "normalized_value": 0.499
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.00619,
+      "feature_value": 57.9,
+      "normalized_value": 0.844
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02541,
+      "feature_value": 35.6,
+      "normalized_value": 0.428
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02266,
+      "feature_value": 39.3,
+      "normalized_value": 0.497
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01396,
+      "feature_value": 48.1,
+      "normalized_value": 0.661
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02171,
+      "feature_value": 38.0,
+      "normalized_value": 0.473
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02219,
+      "feature_value": 44.5,
+      "normalized_value": 0.594
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01719,
+      "feature_value": 35.8,
+      "normalized_value": 0.432
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0264,
+      "feature_value": 42.1,
+      "normalized_value": 0.549
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01692,
+      "feature_value": 45.1,
+      "normalized_value": 0.605
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02288,
+      "feature_value": 42.4,
+      "normalized_value": 0.555
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01706,
+      "feature_value": 24.9,
+      "normalized_value": 0.229
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01967,
+      "feature_value": 49.6,
+      "normalized_value": 0.689
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01708,
+      "feature_value": 39.7,
+      "normalized_value": 0.505
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02374,
+      "feature_value": 40.0,
+      "normalized_value": 0.51
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03634,
+      "feature_value": 36.7,
+      "normalized_value": 0.449
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01757,
+      "feature_value": 34.6,
+      "normalized_value": 0.41
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01838,
+      "feature_value": 35.9,
+      "normalized_value": 0.434
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02919,
+      "feature_value": 20.4,
+      "normalized_value": 0.145
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02474,
+      "feature_value": 44.1,
+      "normalized_value": 0.587
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02031,
+      "feature_value": 34.8,
+      "normalized_value": 0.413
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01706,
+      "feature_value": 33.8,
+      "normalized_value": 0.395
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02134,
+      "feature_value": 43.4,
+      "normalized_value": 0.574
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01702,
+      "feature_value": 30.8,
+      "normalized_value": 0.339
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0199,
+      "feature_value": 32.1,
+      "normalized_value": 0.363
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02252,
+      "feature_value": 26.2,
+      "normalized_value": 0.253
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02272,
+      "feature_value": 36.6,
+      "normalized_value": 0.447
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0137,
+      "feature_value": 45.2,
+      "normalized_value": 0.607
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03365,
+      "feature_value": 42.9,
+      "normalized_value": 0.564
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02309,
+      "feature_value": 38.0,
+      "normalized_value": 0.473
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02089,
+      "feature_value": 40.3,
+      "normalized_value": 0.516
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01786,
+      "feature_value": 21.9,
+      "normalized_value": 0.173
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01769,
+      "feature_value": 40.1,
+      "normalized_value": 0.512
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.13959,
+      "feature_value": 42.4,
+      "normalized_value": 0.555
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03706,
+      "feature_value": 41.4,
+      "normalized_value": 0.536
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02097,
+      "feature_value": 27.1,
+      "normalized_value": 0.27
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02355,
+      "feature_value": 38.9,
+      "normalized_value": 0.49
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01691,
+      "feature_value": 18.0,
+      "normalized_value": 0.101
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01976,
+      "feature_value": 34.9,
+      "normalized_value": 0.415
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03032,
+      "feature_value": 42.9,
+      "normalized_value": 0.564
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01454,
+      "feature_value": 49.3,
+      "normalized_value": 0.683
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.18407,
+      "feature_value": 15.4,
+      "normalized_value": 0.052
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": 0.0972,
+      "feature_value": 29.0,
+      "normalized_value": 0.305
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0226,
+      "feature_value": 24.8,
+      "normalized_value": 0.227
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01441,
+      "feature_value": 46.1,
+      "normalized_value": 0.624
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02478,
+      "feature_value": 41.9,
+      "normalized_value": 0.546
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01923,
+      "feature_value": 32.7,
+      "normalized_value": 0.374
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.03546,
+      "feature_value": 37.2,
+      "normalized_value": 0.458
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.01936,
+      "feature_value": 28.5,
+      "normalized_value": 0.296
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.02156,
+      "feature_value": 36.4,
+      "normalized_value": 0.443
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "shap_value": -0.0232,
+      "feature_value": 20.5,
+      "normalized_value": 0.147
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00805,
+      "feature_value": 132.0,
+      "normalized_value": 0.537
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01284,
+      "feature_value": 18.0,
+      "normalized_value": 0.073
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0115,
+      "feature_value": 33.0,
+      "normalized_value": 0.134
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01751,
+      "feature_value": 10.0,
+      "normalized_value": 0.041
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01023,
+      "feature_value": 121.0,
+      "normalized_value": 0.492
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01002,
+      "feature_value": 116.0,
+      "normalized_value": 0.472
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00569,
+      "feature_value": 72.0,
+      "normalized_value": 0.293
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.02483,
+      "feature_value": 52.0,
+      "normalized_value": 0.211
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00933,
+      "feature_value": 152.0,
+      "normalized_value": 0.618
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0107,
+      "feature_value": 0.0,
+      "normalized_value": 0.0
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01018,
+      "feature_value": 79.0,
+      "normalized_value": 0.321
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01391,
+      "feature_value": 158.0,
+      "normalized_value": 0.642
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00974,
+      "feature_value": 194.0,
+      "normalized_value": 0.789
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0074,
+      "feature_value": 90.0,
+      "normalized_value": 0.366
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01357,
+      "feature_value": 45.0,
+      "normalized_value": 0.183
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00983,
+      "feature_value": 129.0,
+      "normalized_value": 0.524
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01111,
+      "feature_value": 29.0,
+      "normalized_value": 0.118
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00943,
+      "feature_value": 87.0,
+      "normalized_value": 0.354
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0111,
+      "feature_value": 18.0,
+      "normalized_value": 0.073
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00745,
+      "feature_value": 149.0,
+      "normalized_value": 0.606
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01121,
+      "feature_value": 136.0,
+      "normalized_value": 0.553
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.03876,
+      "feature_value": 102.0,
+      "normalized_value": 0.415
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01278,
+      "feature_value": 173.0,
+      "normalized_value": 0.703
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01131,
+      "feature_value": 103.0,
+      "normalized_value": 0.419
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0144,
+      "feature_value": 23.0,
+      "normalized_value": 0.093
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.49827,
+      "feature_value": 229.0,
+      "normalized_value": 0.931
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.15617,
+      "feature_value": 42.0,
+      "normalized_value": 0.171
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01072,
+      "feature_value": 181.0,
+      "normalized_value": 0.736
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01158,
+      "feature_value": 89.0,
+      "normalized_value": 0.362
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0085,
+      "feature_value": 90.0,
+      "normalized_value": 0.366
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00693,
+      "feature_value": 149.0,
+      "normalized_value": 0.606
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01006,
+      "feature_value": 180.0,
+      "normalized_value": 0.732
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01105,
+      "feature_value": 6.0,
+      "normalized_value": 0.024
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01378,
+      "feature_value": 119.0,
+      "normalized_value": 0.484
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00902,
+      "feature_value": 76.0,
+      "normalized_value": 0.309
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.009,
+      "feature_value": 67.0,
+      "normalized_value": 0.272
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.02033,
+      "feature_value": 59.0,
+      "normalized_value": 0.24
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01084,
+      "feature_value": 195.0,
+      "normalized_value": 0.793
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01081,
+      "feature_value": 38.0,
+      "normalized_value": 0.154
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01163,
+      "feature_value": 56.0,
+      "normalized_value": 0.228
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00247,
+      "feature_value": 187.0,
+      "normalized_value": 0.76
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01003,
+      "feature_value": 81.0,
+      "normalized_value": 0.329
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.00153,
+      "feature_value": 196.0,
+      "normalized_value": 0.797
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0176,
+      "feature_value": 44.0,
+      "normalized_value": 0.179
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.24328,
+      "feature_value": 212.0,
+      "normalized_value": 0.862
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00859,
+      "feature_value": 84.0,
+      "normalized_value": 0.341
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00988,
+      "feature_value": 122.0,
+      "normalized_value": 0.496
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01028,
+      "feature_value": 166.0,
+      "normalized_value": 0.675
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01531,
+      "feature_value": 21.0,
+      "normalized_value": 0.085
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01184,
+      "feature_value": 103.0,
+      "normalized_value": 0.419
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01537,
+      "feature_value": 64.0,
+      "normalized_value": 0.26
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.14409,
+      "feature_value": 226.0,
+      "normalized_value": 0.919
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01127,
+      "feature_value": 82.0,
+      "normalized_value": 0.333
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.03782,
+      "feature_value": 203.0,
+      "normalized_value": 0.825
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.02816,
+      "feature_value": 30.0,
+      "normalized_value": 0.122
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01303,
+      "feature_value": 19.0,
+      "normalized_value": 0.077
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00621,
+      "feature_value": 182.0,
+      "normalized_value": 0.74
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00498,
+      "feature_value": 177.0,
+      "normalized_value": 0.72
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.07106,
+      "feature_value": 60.0,
+      "normalized_value": 0.244
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0094,
+      "feature_value": 167.0,
+      "normalized_value": 0.679
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.07024,
+      "feature_value": 207.0,
+      "normalized_value": 0.841
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.03372,
+      "feature_value": 206.0,
+      "normalized_value": 0.837
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0092,
+      "feature_value": 9.0,
+      "normalized_value": 0.037
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01097,
+      "feature_value": 143.0,
+      "normalized_value": 0.581
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00808,
+      "feature_value": 184.0,
+      "normalized_value": 0.748
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0087,
+      "feature_value": 22.0,
+      "normalized_value": 0.089
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01137,
+      "feature_value": 21.0,
+      "normalized_value": 0.085
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.06057,
+      "feature_value": 146.0,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01631,
+      "feature_value": 89.0,
+      "normalized_value": 0.362
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01103,
+      "feature_value": 157.0,
+      "normalized_value": 0.638
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01399,
+      "feature_value": 89.0,
+      "normalized_value": 0.362
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.03483,
+      "feature_value": 156.0,
+      "normalized_value": 0.634
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.23848,
+      "feature_value": 208.0,
+      "normalized_value": 0.846
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01042,
+      "feature_value": 140.0,
+      "normalized_value": 0.569
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00764,
+      "feature_value": 61.0,
+      "normalized_value": 0.248
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00961,
+      "feature_value": 180.0,
+      "normalized_value": 0.732
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0095,
+      "feature_value": 82.0,
+      "normalized_value": 0.333
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0131,
+      "feature_value": 139.0,
+      "normalized_value": 0.565
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01364,
+      "feature_value": 11.0,
+      "normalized_value": 0.045
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.04653,
+      "feature_value": 54.0,
+      "normalized_value": 0.22
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01015,
+      "feature_value": 89.0,
+      "normalized_value": 0.362
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.06413,
+      "feature_value": 208.0,
+      "normalized_value": 0.846
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0139,
+      "feature_value": 146.0,
+      "normalized_value": 0.593
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01244,
+      "feature_value": 135.0,
+      "normalized_value": 0.549
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00857,
+      "feature_value": 115.0,
+      "normalized_value": 0.467
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01079,
+      "feature_value": 164.0,
+      "normalized_value": 0.667
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01076,
+      "feature_value": 45.0,
+      "normalized_value": 0.183
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.02092,
+      "feature_value": 74.0,
+      "normalized_value": 0.301
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00686,
+      "feature_value": 158.0,
+      "normalized_value": 0.642
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01113,
+      "feature_value": 53.0,
+      "normalized_value": 0.215
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.08452,
+      "feature_value": 207.0,
+      "normalized_value": 0.841
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01058,
+      "feature_value": 139.0,
+      "normalized_value": 0.565
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.09428,
+      "feature_value": 220.0,
+      "normalized_value": 0.894
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00229,
+      "feature_value": 179.0,
+      "normalized_value": 0.728
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01255,
+      "feature_value": 98.0,
+      "normalized_value": 0.398
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01748,
+      "feature_value": 67.0,
+      "normalized_value": 0.272
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01551,
+      "feature_value": 52.0,
+      "normalized_value": 0.211
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0129,
+      "feature_value": 113.0,
+      "normalized_value": 0.459
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.00111,
+      "feature_value": 200.0,
+      "normalized_value": 0.813
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01273,
+      "feature_value": 61.0,
+      "normalized_value": 0.248
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01088,
+      "feature_value": 70.0,
+      "normalized_value": 0.285
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00937,
+      "feature_value": 190.0,
+      "normalized_value": 0.772
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01216,
+      "feature_value": 32.0,
+      "normalized_value": 0.13
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00468,
+      "feature_value": 189.0,
+      "normalized_value": 0.768
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01136,
+      "feature_value": 45.0,
+      "normalized_value": 0.183
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00907,
+      "feature_value": 181.0,
+      "normalized_value": 0.736
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01151,
+      "feature_value": 13.0,
+      "normalized_value": 0.053
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01199,
+      "feature_value": 125.0,
+      "normalized_value": 0.508
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00996,
+      "feature_value": 185.0,
+      "normalized_value": 0.752
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0086,
+      "feature_value": 158.0,
+      "normalized_value": 0.642
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01141,
+      "feature_value": 17.0,
+      "normalized_value": 0.069
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01782,
+      "feature_value": 28.0,
+      "normalized_value": 0.114
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01255,
+      "feature_value": 42.0,
+      "normalized_value": 0.171
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01029,
+      "feature_value": 154.0,
+      "normalized_value": 0.626
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.04001,
+      "feature_value": 210.0,
+      "normalized_value": 0.854
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01001,
+      "feature_value": 159.0,
+      "normalized_value": 0.646
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00234,
+      "feature_value": 180.0,
+      "normalized_value": 0.732
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00106,
+      "feature_value": 202.0,
+      "normalized_value": 0.821
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01112,
+      "feature_value": 26.0,
+      "normalized_value": 0.106
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01157,
+      "feature_value": 121.0,
+      "normalized_value": 0.492
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0116,
+      "feature_value": 22.0,
+      "normalized_value": 0.089
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01008,
+      "feature_value": 41.0,
+      "normalized_value": 0.167
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01253,
+      "feature_value": 2.0,
+      "normalized_value": 0.008
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01125,
+      "feature_value": 104.0,
+      "normalized_value": 0.423
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.00066,
+      "feature_value": 189.0,
+      "normalized_value": 0.768
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01111,
+      "feature_value": 7.0,
+      "normalized_value": 0.028
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01185,
+      "feature_value": 90.0,
+      "normalized_value": 0.366
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00915,
+      "feature_value": 153.0,
+      "normalized_value": 0.622
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00686,
+      "feature_value": 183.0,
+      "normalized_value": 0.744
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01309,
+      "feature_value": 21.0,
+      "normalized_value": 0.085
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0164,
+      "feature_value": 5.0,
+      "normalized_value": 0.02
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0097,
+      "feature_value": 7.0,
+      "normalized_value": 0.028
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.21894,
+      "feature_value": 224.0,
+      "normalized_value": 0.911
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01388,
+      "feature_value": 102.0,
+      "normalized_value": 0.415
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01318,
+      "feature_value": 13.0,
+      "normalized_value": 0.053
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00209,
+      "feature_value": 180.0,
+      "normalized_value": 0.732
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.02114,
+      "feature_value": 16.0,
+      "normalized_value": 0.065
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0119,
+      "feature_value": 93.0,
+      "normalized_value": 0.378
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01013,
+      "feature_value": 5.0,
+      "normalized_value": 0.02
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01645,
+      "feature_value": 42.0,
+      "normalized_value": 0.171
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.29482,
+      "feature_value": 207.0,
+      "normalized_value": 0.841
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.02254,
+      "feature_value": 177.0,
+      "normalized_value": 0.72
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00837,
+      "feature_value": 47.0,
+      "normalized_value": 0.191
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00792,
+      "feature_value": 175.0,
+      "normalized_value": 0.711
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.01043,
+      "feature_value": 32.0,
+      "normalized_value": 0.13
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00867,
+      "feature_value": 75.0,
+      "normalized_value": 0.305
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": 0.01178,
+      "feature_value": 203.0,
+      "normalized_value": 0.825
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0112,
+      "feature_value": 74.0,
+      "normalized_value": 0.301
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.00786,
+      "feature_value": 71.0,
+      "normalized_value": 0.289
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "shap_value": -0.0081,
+      "feature_value": 111.0,
+      "normalized_value": 0.451
+    }
+  ],
+  "sample_cases": [
+    {
+      "case_title": "High-Risk Failure Case (Test Set)",
+      "actual_label": 0,
+      "inputs": {
+        "Type": "L",
+        "Air temperature [K]": 301.7,
+        "Process temperature [K]": 310.1,
+        "Rotational speed [rpm]": 2695.0,
+        "Torque [Nm]": 12.6,
+        "Tool wear [min]": 10.0
+      },
+      "base_value": 0.08099,
+      "predicted_probability": 0.99757,
+      "contributions": [
+        {
+          "feature": "Torque [Nm]",
+          "label": "Torque",
+          "unit": "Nm",
+          "value": 12.6,
+          "shap_value": 0.49818,
+          "abs_shap": 0.49818,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Rotational speed [rpm]",
+          "label": "Rotational Speed",
+          "unit": "rpm",
+          "value": 2695.0,
+          "shap_value": 0.30037,
+          "abs_shap": 0.30037,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Air temperature [K]",
+          "label": "Air Temperature",
+          "unit": "K",
+          "value": 301.7,
+          "shap_value": 0.0655,
+          "abs_shap": 0.0655,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Process temperature [K]",
+          "label": "Process Temperature",
+          "unit": "K",
+          "value": 310.1,
+          "shap_value": 0.05437,
+          "abs_shap": 0.05437,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Tool wear [min]",
+          "label": "Tool Wear",
+          "unit": "min",
+          "value": 10.0,
+          "shap_value": -0.01751,
+          "abs_shap": 0.01751,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Type",
+          "label": "Machine Quality Type",
+          "unit": "L / M / H",
+          "value": "L",
+          "shap_value": 0.01567,
+          "abs_shap": 0.01567,
+          "direction": "increases_risk"
+        }
+      ]
+    },
+    {
+      "case_title": "Borderline / Moderate Case (Test Set)",
+      "actual_label": 0,
+      "inputs": {
+        "Type": "H",
+        "Air temperature [K]": 297.1,
+        "Process temperature [K]": 308.0,
+        "Rotational speed [rpm]": 1559.0,
+        "Torque [Nm]": 38.8,
+        "Tool wear [min]": 229.0
+      },
+      "base_value": 0.08099,
+      "predicted_probability": 0.42007,
+      "contributions": [
+        {
+          "feature": "Tool wear [min]",
+          "label": "Tool Wear",
+          "unit": "min",
+          "value": 229.0,
+          "shap_value": 0.49827,
+          "abs_shap": 0.49827,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Air temperature [K]",
+          "label": "Air Temperature",
+          "unit": "K",
+          "value": 297.1,
+          "shap_value": -0.11197,
+          "abs_shap": 0.11197,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Torque [Nm]",
+          "label": "Torque",
+          "unit": "Nm",
+          "value": 38.8,
+          "shap_value": -0.10615,
+          "abs_shap": 0.10615,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Process temperature [K]",
+          "label": "Process Temperature",
+          "unit": "K",
+          "value": 308.0,
+          "shap_value": 0.0639,
+          "abs_shap": 0.0639,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Rotational speed [rpm]",
+          "label": "Rotational Speed",
+          "unit": "rpm",
+          "value": 1559.0,
+          "shap_value": -0.01122,
+          "abs_shap": 0.01122,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Type",
+          "label": "Machine Quality Type",
+          "unit": "L / M / H",
+          "value": "H",
+          "shap_value": 0.00624,
+          "abs_shap": 0.00624,
+          "direction": "increases_risk"
+        }
+      ]
+    },
+    {
+      "case_title": "Healthy Normal Case (Test Set)",
+      "actual_label": 0,
+      "inputs": {
+        "Type": "M",
+        "Air temperature [K]": 299.9,
+        "Process temperature [K]": 309.2,
+        "Rotational speed [rpm]": 1539.0,
+        "Torque [Nm]": 43.2,
+        "Tool wear [min]": 132.0
+      },
+      "base_value": 0.08099,
+      "predicted_probability": 9e-05,
+      "contributions": [
+        {
+          "feature": "Air temperature [K]",
+          "label": "Air Temperature",
+          "unit": "K",
+          "value": 299.9,
+          "shap_value": -0.02826,
+          "abs_shap": 0.02826,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Torque [Nm]",
+          "label": "Torque",
+          "unit": "Nm",
+          "value": 43.2,
+          "shap_value": -0.02154,
+          "abs_shap": 0.02154,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Rotational speed [rpm]",
+          "label": "Rotational Speed",
+          "unit": "rpm",
+          "value": 1539.0,
+          "shap_value": -0.01985,
+          "abs_shap": 0.01985,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Tool wear [min]",
+          "label": "Tool Wear",
+          "unit": "min",
+          "value": 132.0,
+          "shap_value": -0.00805,
+          "abs_shap": 0.00805,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Type",
+          "label": "Machine Quality Type",
+          "unit": "L / M / H",
+          "value": "M",
+          "shap_value": -0.00301,
+          "abs_shap": 0.00301,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Process temperature [K]",
+          "label": "Process Temperature",
+          "unit": "K",
+          "value": 309.2,
+          "shap_value": -0.00018,
+          "abs_shap": 0.00018,
+          "direction": "decreases_risk"
+        }
+      ]
+    }
+  ],
+  "feature_guides": [
+    {
+      "feature": "Type",
+      "label": "Machine Quality Type",
+      "unit": "L / M / H",
+      "impact_summary": "Represents machine product quality variant (Low 60%, Medium 30%, High 10% of fleet).",
+      "high_risk_direction": "Low-quality (L) machines tolerate lower torque \u00d7 tool wear strain thresholds (11,000 minNm) than Medium (12,000) or High (13,000) variants."
+    },
+    {
+      "feature": "Air temperature [K]",
+      "label": "Air Temperature",
+      "unit": "K",
+      "impact_summary": "Elevated ambient air temperature narrows the cooling margin relative to the process temperature.",
+      "high_risk_direction": "When air temperature rises close to process temperature (difference below 8.6 K) at low rotational speed, Heat Dissipation Failure (HDF) risk spikes."
+    },
+    {
+      "feature": "Process temperature [K]",
+      "label": "Process Temperature",
+      "unit": "K",
+      "impact_summary": "Measures heat inside the machining process zone relative to ambient air temperature.",
+      "high_risk_direction": "Affects thermal transfer; insufficient separation between process and air temperature signals inadequate heat dissipation."
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "label": "Rotational Speed",
+      "unit": "rpm",
+      "impact_summary": "Spindle speed governs both mechanical power output and airflow/cooling efficiency.",
+      "high_risk_direction": "Low rotational speed (<1380 rpm) reduces cooling and contributes to Heat Dissipation Failure, while extreme speed with high torque triggers Power Failure."
+    },
+    {
+      "feature": "Torque [Nm]",
+      "label": "Torque",
+      "unit": "Nm",
+      "impact_summary": "High torque places heavy mechanical load on drive components and spindles, strongly driving Power Failure (PWF) and Overstrain Failure (OSF).",
+      "high_risk_direction": "Higher torque generally increases failure probability, especially when paired with high tool wear or high rotational speed."
+    },
+    {
+      "feature": "Tool wear [min]",
+      "label": "Tool Wear",
+      "unit": "min",
+      "impact_summary": "Cumulative cutting tool degradation increases friction, vibration, and cutting forces.",
+      "high_risk_direction": "Tool wear above ~200 minutes directly triggers Tool Wear Failure (TWF) and amplifies Overstrain Failure (OSF) when torque is elevated."
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "dataset_info": {
+    "name": "AI4I 2020 Predictive Maintenance Dataset",
+    "source": "UCI Machine Learning Repository (ID 601)",
+    "total_records": 10000,
+    "original_columns": 14,
+    "input_features_count": 6,
+    "normal_machines": 9661,
+    "failed_machines": 339,
+    "failure_percentage": 3.39,
+    "normal_percentage": 96.61,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "is_synthetic": true
+  },
+  "target_distribution": [
+    {
+      "label": "Normal (0)",
+      "value": 0,
+      "count": 9661,
+      "percentage": 96.61
+    },
+    {
+      "label": "Failure (1)",
+      "value": 1,
+      "count": 339,
+      "percentage": 3.39
+    }
+  ],
+  "failure_by_type": [
+    {
+      "type": "L",
+      "total": 6000,
+      "normal": 5765,
+      "failures": 235,
+      "share_percentage": 60.0,
+      "failure_rate_percentage": 3.92
+    },
+    {
+      "type": "M",
+      "total": 2997,
+      "normal": 2914,
+      "failures": 83,
+      "share_percentage": 29.97,
+      "failure_rate_percentage": 2.77
+    },
+    {
+      "type": "H",
+      "total": 1003,
+      "normal": 982,
+      "failures": 21,
+      "share_percentage": 10.03,
+      "failure_rate_percentage": 2.09
+    }
+  ],
+  "failure_modes": [
+    {
+      "mode": "TWF",
+      "count": 46,
+      "percentage_of_failures": 13.57,
+      "description": "Tool Wear Failure (tool wear 200\u2013240 min threshold)"
+    },
+    {
+      "mode": "HDF",
+      "count": 115,
+      "percentage_of_failures": 33.92,
+      "description": "Heat Dissipation Failure (temp delta < 8.6 K & speed < 1380 rpm)"
+    },
+    {
+      "mode": "PWF",
+      "count": 95,
+      "percentage_of_failures": 28.02,
+      "description": "Power Failure (power outside 3500\u20139000 W)"
+    },
+    {
+      "mode": "OSF",
+      "count": 98,
+      "percentage_of_failures": 28.91,
+      "description": "Overstrain Failure (tool wear \u00d7 torque above type limit)"
+    },
+    {
+      "mode": "RNF",
+      "count": 19,
+      "percentage_of_failures": 5.6,
+      "description": "Random Failure (stochastic failure, 0.1% rate)"
+    }
+  ],
+  "feature_summary": [
+    {
+      "feature": "Air temperature [K]",
+      "mean": 300.005,
+      "std": 2.0,
+      "min": 295.3,
+      "median": 300.1,
+      "max": 304.5,
+      "normal_mean": 299.974,
+      "failure_mean": 300.886
+    },
+    {
+      "feature": "Process temperature [K]",
+      "mean": 310.006,
+      "std": 1.484,
+      "min": 305.7,
+      "median": 310.1,
+      "max": 313.8,
+      "normal_mean": 309.996,
+      "failure_mean": 310.29
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "mean": 1538.776,
+      "std": 179.284,
+      "min": 1168.0,
+      "median": 1503.0,
+      "max": 2886.0,
+      "normal_mean": 1540.26,
+      "failure_mean": 1496.487
+    },
+    {
+      "feature": "Torque [Nm]",
+      "mean": 39.987,
+      "std": 9.969,
+      "min": 3.8,
+      "median": 40.1,
+      "max": 76.6,
+      "normal_mean": 39.63,
+      "failure_mean": 50.168
+    },
+    {
+      "feature": "Tool wear [min]",
+      "mean": 107.951,
+      "std": 63.654,
+      "min": 0.0,
+      "median": 108.0,
+      "max": 253.0,
+      "normal_mean": 106.694,
+      "failure_mean": 143.782
+    }
+  ],
+  "correlation_matrix": {
+    "columns": [
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "Machine failure"
+    ],
+    "short_labels": [
+      "Air Temp",
+      "Process Temp",
+      "Rot. Speed",
+      "Torque",
+      "Tool Wear",
+      "Machine Failure"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.8761,
+        0.0227,
+        -0.0138,
+        0.0139,
+        0.0826
+      ],
+      [
+        0.8761,
+        1.0,
+        0.0193,
+        -0.0141,
+        0.0135,
+        0.0359
+      ],
+      [
+        0.0227,
+        0.0193,
+        1.0,
+        -0.875,
+        0.0002,
+        -0.0442
+      ],
+      [
+        -0.0138,
+        -0.0141,
+        -0.875,
+        1.0,
+        -0.0031,
+        0.1913
+      ],
+      [
+        0.0139,
+        0.0135,
+        0.0002,
+        -0.0031,
+        1.0,
+        0.1054
+      ],
+      [
+        0.0826,
+        0.0359,
+        -0.0442,
+        0.1913,
+        0.1054,
+        1.0
+      ]
+    ]
+  },
+  "feature_distributions": {
+    "Air temperature [K]": [
+      {
+        "range": "295.3-295.9",
+        "midpoint": 295.59,
+        "total": 99,
+        "normal": 96,
+        "failure": 3
+      },
+      {
+        "range": "295.9-296.4",
+        "midpoint": 296.16,
+        "total": 99,
+        "normal": 97,
+        "failure": 2
+      },
+      {
+        "range": "296.4-297.0",
+        "midpoint": 296.74,
+        "total": 278,
+        "normal": 268,
+        "failure": 10
+      },
+      {
+        "range": "297.0-297.6",
+        "midpoint": 297.31,
+        "total": 770,
+        "normal": 756,
+        "failure": 14
+      },
+      {
+        "range": "297.6-298.2",
+        "midpoint": 297.89,
+        "total": 889,
+        "normal": 872,
+        "failure": 17
+      },
+      {
+        "range": "298.2-298.8",
+        "midpoint": 298.46,
+        "total": 974,
+        "normal": 951,
+        "failure": 23
+      },
+      {
+        "range": "298.8-299.3",
+        "midpoint": 299.04,
+        "total": 1067,
+        "normal": 1039,
+        "failure": 28
+      },
+      {
+        "range": "299.3-299.9",
+        "midpoint": 299.61,
+        "total": 535,
+        "normal": 525,
+        "failure": 10
+      },
+      {
+        "range": "299.9-300.5",
+        "midpoint": 300.19,
+        "total": 974,
+        "normal": 961,
+        "failure": 13
+      },
+      {
+        "range": "300.5-301.1",
+        "midpoint": 300.76,
+        "total": 1241,
+        "normal": 1205,
+        "failure": 36
+      },
+      {
+        "range": "301.1-301.6",
+        "midpoint": 301.34,
+        "total": 732,
+        "normal": 716,
+        "failure": 16
+      },
+      {
+        "range": "301.6-302.2",
+        "midpoint": 301.91,
+        "total": 561,
+        "normal": 514,
+        "failure": 47
+      },
+      {
+        "range": "302.2-302.8",
+        "midpoint": 302.49,
+        "total": 852,
+        "normal": 791,
+        "failure": 61
+      },
+      {
+        "range": "302.8-303.4",
+        "midpoint": 303.06,
+        "total": 294,
+        "normal": 268,
+        "failure": 26
+      },
+      {
+        "range": "303.4-303.9",
+        "midpoint": 303.64,
+        "total": 481,
+        "normal": 451,
+        "failure": 30
+      },
+      {
+        "range": "303.9-304.5",
+        "midpoint": 304.21,
+        "total": 154,
+        "normal": 151,
+        "failure": 3
+      }
+    ],
+    "Process temperature [K]": [
+      {
+        "range": "305.7-306.2",
+        "midpoint": 305.95,
+        "total": 68,
+        "normal": 66,
+        "failure": 2
+      },
+      {
+        "range": "306.2-306.7",
+        "midpoint": 306.46,
+        "total": 48,
+        "normal": 47,
+        "failure": 1
+      },
+      {
+        "range": "306.7-307.2",
+        "midpoint": 306.97,
+        "total": 69,
+        "normal": 68,
+        "failure": 1
+      },
+      {
+        "range": "307.2-307.7",
+        "midpoint": 307.47,
+        "total": 328,
+        "normal": 321,
+        "failure": 7
+      },
+      {
+        "range": "307.7-308.2",
+        "midpoint": 307.98,
+        "total": 694,
+        "normal": 669,
+        "failure": 25
+      },
+      {
+        "range": "308.2-308.7",
+        "midpoint": 308.48,
+        "total": 1179,
+        "normal": 1155,
+        "failure": 24
+      },
+      {
+        "range": "308.7-309.2",
+        "midpoint": 308.99,
+        "total": 964,
+        "normal": 951,
+        "failure": 13
+      },
+      {
+        "range": "309.2-309.8",
+        "midpoint": 309.5,
+        "total": 1061,
+        "normal": 1042,
+        "failure": 19
+      },
+      {
+        "range": "309.8-310.3",
+        "midpoint": 310.0,
+        "total": 1025,
+        "normal": 970,
+        "failure": 55
+      },
+      {
+        "range": "310.3-310.8",
+        "midpoint": 310.51,
+        "total": 1282,
+        "normal": 1220,
+        "failure": 62
+      },
+      {
+        "range": "310.8-311.3",
+        "midpoint": 311.02,
+        "total": 1196,
+        "normal": 1147,
+        "failure": 49
+      },
+      {
+        "range": "311.3-311.8",
+        "midpoint": 311.52,
+        "total": 867,
+        "normal": 837,
+        "failure": 30
+      },
+      {
+        "range": "311.8-312.3",
+        "midpoint": 312.03,
+        "total": 516,
+        "normal": 482,
+        "failure": 34
+      },
+      {
+        "range": "312.3-312.8",
+        "midpoint": 312.53,
+        "total": 365,
+        "normal": 356,
+        "failure": 9
+      },
+      {
+        "range": "312.8-313.3",
+        "midpoint": 313.04,
+        "total": 241,
+        "normal": 234,
+        "failure": 7
+      },
+      {
+        "range": "313.3-313.8",
+        "midpoint": 313.55,
+        "total": 97,
+        "normal": 96,
+        "failure": 1
+      }
+    ],
+    "Rotational speed [rpm]": [
+      {
+        "range": "1168.0-1275.4",
+        "midpoint": 1221.69,
+        "total": 101,
+        "normal": 74,
+        "failure": 27
+      },
+      {
+        "range": "1275.4-1382.8",
+        "midpoint": 1329.06,
+        "total": 1314,
+        "normal": 1120,
+        "failure": 194
+      },
+      {
+        "range": "1382.8-1490.1",
+        "midpoint": 1436.44,
+        "total": 3216,
+        "normal": 3161,
+        "failure": 55
+      },
+      {
+        "range": "1490.1-1597.5",
+        "midpoint": 1543.81,
+        "total": 2618,
+        "normal": 2604,
+        "failure": 14
+      },
+      {
+        "range": "1597.5-1704.9",
+        "midpoint": 1651.19,
+        "total": 1446,
+        "normal": 1437,
+        "failure": 9
+      },
+      {
+        "range": "1704.9-1812.2",
+        "midpoint": 1758.56,
+        "total": 631,
+        "normal": 628,
+        "failure": 3
+      },
+      {
+        "range": "1812.2-1919.6",
+        "midpoint": 1865.94,
+        "total": 306,
+        "normal": 304,
+        "failure": 2
+      },
+      {
+        "range": "1919.6-2027.0",
+        "midpoint": 1973.31,
+        "total": 170,
+        "normal": 168,
+        "failure": 2
+      },
+      {
+        "range": "2027.0-2134.4",
+        "midpoint": 2080.69,
+        "total": 67,
+        "normal": 66,
+        "failure": 1
+      },
+      {
+        "range": "2134.4-2241.8",
+        "midpoint": 2188.06,
+        "total": 50,
+        "normal": 49,
+        "failure": 1
+      },
+      {
+        "range": "2241.8-2349.1",
+        "midpoint": 2295.44,
+        "total": 25,
+        "normal": 23,
+        "failure": 2
+      },
+      {
+        "range": "2349.1-2456.5",
+        "midpoint": 2402.81,
+        "total": 19,
+        "normal": 18,
+        "failure": 1
+      },
+      {
+        "range": "2456.5-2563.9",
+        "midpoint": 2510.19,
+        "total": 9,
+        "normal": 5,
+        "failure": 4
+      },
+      {
+        "range": "2563.9-2671.2",
+        "midpoint": 2617.56,
+        "total": 12,
+        "normal": 3,
+        "failure": 9
+      },
+      {
+        "range": "2671.2-2778.6",
+        "midpoint": 2724.94,
+        "total": 11,
+        "normal": 1,
+        "failure": 10
+      },
+      {
+        "range": "2778.6-2886.0",
+        "midpoint": 2832.31,
+        "total": 5,
+        "normal": 0,
+        "failure": 5
+      }
+    ],
+    "Torque [Nm]": [
+      {
+        "range": "3.8-8.3",
+        "midpoint": 6.07,
+        "total": 6,
+        "normal": 0,
+        "failure": 6
+      },
+      {
+        "range": "8.3-12.9",
+        "midpoint": 10.62,
+        "total": 22,
+        "normal": 3,
+        "failure": 19
+      },
+      {
+        "range": "12.9-17.4",
+        "midpoint": 15.17,
+        "total": 93,
+        "normal": 86,
+        "failure": 7
+      },
+      {
+        "range": "17.4-22.0",
+        "midpoint": 19.73,
+        "total": 251,
+        "normal": 249,
+        "failure": 2
+      },
+      {
+        "range": "22.0-26.6",
+        "midpoint": 24.27,
+        "total": 521,
+        "normal": 518,
+        "failure": 3
+      },
+      {
+        "range": "26.6-31.1",
+        "midpoint": 28.82,
+        "total": 988,
+        "normal": 978,
+        "failure": 10
+      },
+      {
+        "range": "31.1-35.6",
+        "midpoint": 33.38,
+        "total": 1402,
+        "normal": 1398,
+        "failure": 4
+      },
+      {
+        "range": "35.6-40.2",
+        "midpoint": 37.92,
+        "total": 1744,
+        "normal": 1733,
+        "failure": 11
+      },
+      {
+        "range": "40.2-44.7",
+        "midpoint": 42.47,
+        "total": 1777,
+        "normal": 1765,
+        "failure": 12
+      },
+      {
+        "range": "44.7-49.3",
+        "midpoint": 47.02,
+        "total": 1450,
+        "normal": 1401,
+        "failure": 49
+      },
+      {
+        "range": "49.3-53.8",
+        "midpoint": 51.57,
+        "total": 961,
+        "normal": 911,
+        "failure": 50
+      },
+      {
+        "range": "53.8-58.4",
+        "midpoint": 56.12,
+        "total": 458,
+        "normal": 406,
+        "failure": 52
+      },
+      {
+        "range": "58.4-62.9",
+        "midpoint": 60.67,
+        "total": 232,
+        "normal": 180,
+        "failure": 52
+      },
+      {
+        "range": "62.9-67.5",
+        "midpoint": 65.22,
+        "total": 57,
+        "normal": 30,
+        "failure": 27
+      },
+      {
+        "range": "67.5-72.0",
+        "midpoint": 69.78,
+        "total": 32,
+        "normal": 3,
+        "failure": 29
+      },
+      {
+        "range": "72.0-76.6",
+        "midpoint": 74.32,
+        "total": 6,
+        "normal": 0,
+        "failure": 6
+      }
+    ],
+    "Tool wear [min]": [
+      {
+        "range": "0.0-15.8",
+        "midpoint": 7.91,
+        "total": 787,
+        "normal": 769,
+        "failure": 18
+      },
+      {
+        "range": "15.8-31.6",
+        "midpoint": 23.72,
+        "total": 739,
+        "normal": 719,
+        "failure": 20
+      },
+      {
+        "range": "31.6-47.4",
+        "midpoint": 39.53,
+        "total": 727,
+        "normal": 714,
+        "failure": 13
+      },
+      {
+        "range": "47.4-63.2",
+        "midpoint": 55.34,
+        "total": 735,
+        "normal": 723,
+        "failure": 12
+      },
+      {
+        "range": "63.2-79.1",
+        "midpoint": 71.16,
+        "total": 732,
+        "normal": 713,
+        "failure": 19
+      },
+      {
+        "range": "79.1-94.9",
+        "midpoint": 86.97,
+        "total": 678,
+        "normal": 659,
+        "failure": 19
+      },
+      {
+        "range": "94.9-110.7",
+        "midpoint": 102.78,
+        "total": 724,
+        "normal": 709,
+        "failure": 15
+      },
+      {
+        "range": "110.7-126.5",
+        "midpoint": 118.59,
+        "total": 739,
+        "normal": 721,
+        "failure": 18
+      },
+      {
+        "range": "126.5-142.3",
+        "midpoint": 134.41,
+        "total": 730,
+        "normal": 720,
+        "failure": 10
+      },
+      {
+        "range": "142.3-158.1",
+        "midpoint": 150.22,
+        "total": 729,
+        "normal": 712,
+        "failure": 17
+      },
+      {
+        "range": "158.1-173.9",
+        "midpoint": 166.03,
+        "total": 678,
+        "normal": 661,
+        "failure": 17
+      },
+      {
+        "range": "173.9-189.8",
+        "midpoint": 181.84,
+        "total": 731,
+        "normal": 711,
+        "failure": 20
+      },
+      {
+        "range": "189.8-205.6",
+        "midpoint": 197.66,
+        "total": 730,
+        "normal": 687,
+        "failure": 43
+      },
+      {
+        "range": "205.6-221.4",
+        "midpoint": 213.47,
+        "total": 429,
+        "normal": 361,
+        "failure": 68
+      },
+      {
+        "range": "221.4-237.2",
+        "midpoint": 229.28,
+        "total": 95,
+        "normal": 70,
+        "failure": 25
+      },
+      {
+        "range": "237.2-253.0",
+        "midpoint": 245.09,
+        "total": 17,
+        "normal": 12,
+        "failure": 5
+      }
+    ]
+  }
+}
